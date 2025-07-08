@@ -1,12 +1,17 @@
+
 # What is a Serial Terminal?
 
 ## Basics
 
 A **serial terminal** is a window that outputs data **line-by-line** from a device connected to your computer. This data appears as strings.
 
+![Example of Serial Terminal](uart_image_1_1.png)
+
 ### Identifying the COM Port
 
 There are many ports available, but the one associated with your device is known as the **COM port**. You can find it in **Device Manager** under the **Ports** tab.
+
+![Device Manager View](uart_image_1_2.png)
 
 ### Serial Parameters
 
@@ -20,6 +25,8 @@ Each serial connection must have the correct parameters for proper communication
 - **Flow Control**
 
 > Note: The stop bit is usually set to `1`, and flow control is typically set to `None`.
+
+![Serial Settings Example](uart_image_1_3.png)
 
 ### UART Communication
 
@@ -36,6 +43,8 @@ To learn more: _Search "UART communication protocol"_.
 ### Using PuTTY
 
 **PuTTY** is a popular terminal interface for accessing serial data.
+
+![PuTTY Example](uart_image_2_1.png)
 
 > Refer to the PuTTY documentation in this project's GitHub repository.
 
@@ -63,6 +72,8 @@ ser = serial.Serial(COM_PORT, BAUD_RATE)
 
 Make sure the above values match those found in **Device Manager**.
 
+![COM Port Config Example](uart_image_2_2.jpeg)
+
 ### Parsing Each Line
 
 Create a function to decode each line:
@@ -79,5 +90,7 @@ This function:
 - Runs **indefinitely** using a `while` loop
 - **Reads** each incoming line
 - **Decodes** it to a human-readable string
+
+
 
 Once you’ve extracted the string, you can process it like any other string in Python.
