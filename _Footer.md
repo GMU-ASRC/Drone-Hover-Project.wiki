@@ -44,7 +44,8 @@ To learn more: _Search "UART communication protocol"_.
 
 **PuTTY** is a popular terminal interface for accessing serial data.
 
-![PuTTY Example](uart_image_2_1.png)
+![Picture1](https://github.com/user-attachments/assets/78337719-3e01-4f76-b125-faec28c1ddef)
+
 
 > Refer to the PuTTY documentation in this project's GitHub repository.
 
