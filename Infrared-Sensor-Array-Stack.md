@@ -1,4 +1,4 @@
-### What is an **IR sensor**
+## What is an **IR sensor**
 An IR sensor or **Infrared** is a sensor that uses the **IR** band of light. It's used to capture heat from objects using cameras in that spectrum, and in our case, **transmit and receive** Identifying signals for binary sensing. 
 
 ### Our Use Case
