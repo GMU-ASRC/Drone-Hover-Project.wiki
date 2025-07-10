@@ -1,17 +1,6 @@
+### What is Serial Data?
 
-# What is a Serial Terminal?
-
-## Basics
-
-A **serial terminal** is a window that outputs data **line-by-line** from a device connected to your computer. This data appears as strings.
-
-![Picture2]("C:\Users\fletc\Downloads\Picture2.png")
-
-### Identifying the COM Port
-
-There are many ports available, but the one associated with your device is known as the **COM port**. You can find it in **Device Manager** under the **Ports** tab.
-
-![Device Manager View](uart_image_1_2.png)
+Serial Data follows the UART protocol. It is a stream of binary data that enters your computer inputted **one at a time**. Think of a series network of resistors sequentially stacked one by one all containing some information.
 
 ### Serial Parameters
 
@@ -26,19 +15,43 @@ Each serial connection must have the correct parameters for proper communication
 
 > Note: The stop bit is usually set to `1`, and flow control is typically set to `None`.
 
-![Serial Settings Example](uart_image_1_3.png)
 
 ### UART Communication
+As stated before, UART is a communication protocol used to convey information throughout a **digital system**
 
-Serial data follows the **UART communication protocol**, meaning the data is sent **sequentially**, one bit at a time — hence “serial,” or “in series,” like a resistor series circuit.
-
+- COM port is the "identifier" of your device, it will show up when you plug it in
 - The **number of bits** in each sequence is defined by the **data bits**.
 - A **stop bit** marks the end of each data sequence.
 - The **baud rate** defines the speed of communication.
 
+Within each sequence of data bits can be a number of information types such as numbers, words, coordinates etc. 
+
+![Screenshot 2025-07-10 002539](https://github.com/user-attachments/assets/474e27c0-9798-4220-9ded-4c0fc769b09d)
+
 To learn more: _Search "UART communication protocol"_.
 
-## Tools
+## What does this have to do with my device?
+
+Devices like **sensors** and **encoders** use this protocol to communicate to your processor what it's doing in real time in order to feed live information like position, distance, state, etc.
+
+## How do I access my device's information?
+
+In order to find the settings of your device, go into the **Device Manager** by pressing **Windows Key + x** or right clicking on the windows icon. 
+1. Find the **PORTS** tab
+2. Plug in your device
+3. A new device with a different COM port should show up
+4. Click on it and navigate to **port settings**
+5. You can access anything needed here such as **Baud rate**, **stop and parity bit**, and change them accordingly
+
+![Picture3](https://github.com/user-attachments/assets/b7e3aa82-23a1-4c38-b0f5-6545496906a3)
+![image](https://github.com/user-attachments/assets/5ccbc02e-b4f6-4e0b-8451-7d04e5a2f6cb)
+
+## How do I access serial information from a device?
+A **Serial Terminal** is a great place to read incoming data from a device like a **radio** where the information needed is to be read, or **encoded information** that needs to be decoded for further understanding by humans. 
+> Devices like mice and microphones tend to be only binary, as their information is only needed by the computer
+
+
+![image](https://github.com/user-attachments/assets/e041e88d-67b0-4c95-803a-1eac9e59c50c))
 
 ### Using PuTTY
 
