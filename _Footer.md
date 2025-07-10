@@ -5,7 +5,7 @@
 
 A **serial terminal** is a window that outputs data **line-by-line** from a device connected to your computer. This data appears as strings.
 
-![Picture2](C:\Users\fletc\Downloads\Picture2.png)
+![Picture2]("C:\Users\fletc\Downloads\Picture2.png")
 
 ### Identifying the COM Port
 
