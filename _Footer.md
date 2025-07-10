@@ -5,7 +5,7 @@
 
 A **serial terminal** is a window that outputs data **line-by-line** from a device connected to your computer. This data appears as strings.
 
-![Example of Serial Terminal](uart_image_1_1.png)
+
 
 ### Identifying the COM Port
 
