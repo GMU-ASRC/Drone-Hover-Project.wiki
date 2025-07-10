@@ -11,28 +11,63 @@ This component **controls the flight of the drone**. This is done through means 
 ### functionality
 The ESC or **Electronic Speed Controller** controls the **motors** of the Drone. The Flight controller sends the ESC information in binary format(PWM), and it's the ESC's job to make sure that information gets translated properly to the motor's physical function. An example of this is controlling a three phase network so the motor can spin.
 
+![Untitled](https://github.com/user-attachments/assets/dffb3350-ad93-4c05-86a2-743a216fa3bb)
+
+>Power levels to control how fast the motor spins relies on the **duty cycle** of a control signal which gets translated to a three phase signal.
+
 ### Physical makeup
 The ESC looks like a drone cut out with four arms. Like the rest of the components, it has four sets of 3x3 prongs, one being keyed. It also has screw holes in it such that when applied, it, as well as the rest of the components can stay in place during flight.
 
+(insert ESC picture here)
+
 ## GPS and IMU
 ### GPS
+GPS (Global Positioning System) is a way to keep track of where your drone is at all times through **SATCOM** (satellite communication). 
+
+![Untitled](https://github.com/user-attachments/assets/3b886d4c-534d-45ed-a195-8c49758eab12)
+
+>Triangulation is the act of using three nodes to track the change in distance of an object to get a good idea of where it is relative to a space.
+
+To achieve this, your drone connects to a satellite(s) and actively communicates where it's going via its motion (how long signals take to get to different satellites and back). 
+
+Because there is a database of all known coordinates in the world, waypoints and geofences can be sent to the drone for it to go certain places, or not go certain places. This is usually done on the Mission Planner software. 
+
+<img width="417" height="220" alt="image" src="https://github.com/user-attachments/assets/bbe440ba-0ccf-47f2-8e09-597fa9b3321a" />
+
+>Geofences are set in place to prevent movement deviation and are **extremely important** for **FAA compliance**.
+
+### IMU
+
+The IMU (Inertia Measurement Unit) is a component comprised of a gyroscope and accelerometer that keeps track of the drone's orientation and linear acceleration.
+- Pitch 
+- Roll 
+- Yaw
+- acceleration in the X, Y, Z direction
+
+![Untitled](https://github.com/user-attachments/assets/290f5764-5962-4008-90e1-f1f61e27e0d2)
+
+>This component works in conjunction with your flight controller to keep it stable within the air (how fast it moves and how much it moves)
+
+### GPS and IMU component
+It's common practice to combine both the IMU and GPS component because both track the movement of the drone. 
+
+(insert picture of PCB)
+
+It is intuitive to place it on the top of a drone so the GPS can have seamless communication to the surrounding satellites.
+
+(insert picture of component on drone)
+
 ## DigiMesh Radios
-The radios we use to send commands to the drones are known as the Xbee 2.4Ghz DigiMesh radios. They transmit and receive **packet information** at an RF frequency 2.4Ghz using the DigiMesh protocol, and can be interfaced using a PuTTY terminal, XCTU, or the TUI provided on the tough pad designed for the drones.
+The radios we use to send commands to the drones are known as the Xbee 2.4Ghz DigiMesh radios. They transmit and receive **packet information** at an RF frequency 2.4Ghz using the DigiMesh protocol. The packet information can be interfaced using a PuTTY terminal, XCTU, or the TUI provided on the tough pad designed for the drones.
+
 
 ### What do they look like?
 The 2.4Ghz radios are **blue** with four sets of **3x3 pins**, and an antenna sticking out one of the sides
 
 ![image](https://github.com/user-attachments/assets/6a7446fe-8483-431a-847d-d89a9389f356)
 
-
-### What do we use them for?
-
-We use the **radios** to transmit the IR data processed by the flight controller to other drones or base station for execution of drone operations or further processing and testing. 
-- IR information can be seen using the TUI or PuTTY terminal
-- Operations to be sent to a drone can either be toggled in the TUI such as **altitude hold** or **arm**, or written in explicitly in a PuTTY window
-
-### How are they *identified*?
-Within the arrays, they have a predetermined number associated with them, but within the PuTTY, they are identified using their call sign (name) or local identifier within the network(0....5..)
+### How are they *identified* within a network?
+Within the arrays, they have a predetermined number associated with them, but within the PuTTY they are identified using their call sign (name) or local identifier within the network(0....5..)
 
 ![image](https://github.com/user-attachments/assets/f33b861c-f525-456c-b2c4-f2c3df3a41d7)
 
@@ -41,5 +76,58 @@ Within the arrays, they have a predetermined number associated with them, but wi
 ![image](https://github.com/user-attachments/assets/8782dbc4-878d-45b9-a956-71a542e3a15c)
 
 > Call sign is seen after the local identifier (EX: "1 KA_26")
+
+### What do we use them for?
+### Processing
+We use the radios to process data coming from the IR sensors. 
+
+Take the IR array for example, the IR radiation emitted by a Tx component is **encoded** so that it conveys its orientation within the array. The local radio attached to the receiving device records the transmitted information and communicates it within the network so that all of the elements in a receiving array are tracked. 
+
+This is not only good for processing and maintenance, but it is the basis of our research. The mesh network created by these radios allow a localized domain where the drones can "know" where they are relative to one another via which drones are receiving from which transmitters.  
+
+### Sending Commands
+We also use the radios to **send commands** to a network
+- Altitude hold
+- Arm
+- Take off, etc
+
+>These commands will affect **all drones connected to the network** unless otherwise specified.
+
+## Telemetry radio
+### functionality
+The telemetry or **SiK** radio operates at 915MHz, a common frequency for commercial and military drones, and carries out Mavlink protocol commands.
+
+### Mavlink protocol
+The Mavlink protocol manages waypoints and geofences in a network of drones connected to a ground station, as well as the information collected from other components. 
+
+An example of this would be to tell a drone to maneuver to a waypoint. The protocol would manage the ID of the drone, the current position, the waypoint as well as its orientation within the air. 
+
+![Untitled](https://github.com/user-attachments/assets/482010db-49bd-4196-9d57-78922e5b282c)
+
+>IMU, rangefinder and other sensor data are transmitted from a drone to a ground station for active tracking and computation
+
+### Mission planner 
+Mission Planner is a great interface to monitor the components data within a drone. Users can also set waypoints and geofences through a seamless UI that doesn't require coding. The requirement for this would be a telemetry radio connection between a drone and a ground station to actively monitor information.
+
+![Untitled-1](https://github.com/user-attachments/assets/d20b8eb5-8841-4fab-b424-df1d800e8177)
+
+### Connecting the telemetry radio to Mission Planner
+
+The SiK radio contains several perameters for suitable operation
+- Ned ID
+- Baud rate
+- Power level
+
+### Telemetry Radio(s)
+There are two types of telemetry radios, one that connects to the ground station for monitoring, and one that goes on the drone
+
+The one that plugs into your computer uses a **micro USB** connector and can be identified by a COM port via the device manager
+
+(insert radio 1 picture)
+
+The one that goes into the drone is red and contains a keyed connector that goes into the drone. The forward orientation of the drone is classified by what direction the radio is facing. 
+
+(insert radio 2 picture)
+
 
 
