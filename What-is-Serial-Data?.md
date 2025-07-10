@@ -1,4 +1,4 @@
-### What is Serial Data?
+## What is Serial Data?
 
 Serial Data follows the UART protocol. It is a stream of binary data that enters your computer inputted **one at a time**. Think of a series network of resistors sequentially stacked one by one all containing some information.
 
@@ -28,13 +28,13 @@ Within each sequence of data bits can be a number of information types such as n
 
 ![Screenshot 2025-07-10 002539](https://github.com/user-attachments/assets/474e27c0-9798-4220-9ded-4c0fc769b09d)
 
-To learn more: _Search "UART communication protocol"_.
+>To learn more: _Search "UART communication protocol"_.
 
 ## What does this have to do with my device?
 
 Devices like **sensors** and **encoders** use this protocol to communicate to your processor what it's doing in real time in order to feed live information like position, distance, state, etc.
 
-## How do I access my device's information?
+### How do I access my device's information?
 
 In order to find the settings of your device, go into the **Device Manager** by pressing **Windows Key + x** or right clicking on the windows icon. 
 1. Find the **PORTS** tab
@@ -44,7 +44,10 @@ In order to find the settings of your device, go into the **Device Manager** by 
 5. You can access anything needed here such as **Baud rate**, **stop and parity bit**, and change them accordingly
 
 ![Picture3](https://github.com/user-attachments/assets/b7e3aa82-23a1-4c38-b0f5-6545496906a3)
+> This is what you should see if the device is connected to your computer properly, if not try looking up the drivers associated with your PORTS
+
 ![image](https://github.com/user-attachments/assets/5ccbc02e-b4f6-4e0b-8451-7d04e5a2f6cb)
+>Port settings of the device connected to your computer
 
 ## How do I access serial information from a device?
 A **Serial Terminal** is a great place to read incoming data from a device like a **radio** where the information needed is to be read, or **encoded information** that needs to be decoded for further understanding by humans. 
