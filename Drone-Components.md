@@ -125,7 +125,7 @@ The one that plugs into your computer uses a **micro USB** connector and can be 
 
 (insert radio 1 picture)
 
-The one that goes into the drone is red and contains a keyed connector that goes into the drone. The forward orientation of the drone is classified by what direction the radio is facing. 
+The one that goes into the drone is red and contains a keyed connector that goes into the drone. The forward orientation of the drone is classified by the radio direction. 
 
 (insert radio 2 picture)
 
