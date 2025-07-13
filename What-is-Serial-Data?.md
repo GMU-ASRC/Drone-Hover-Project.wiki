@@ -1,10 +1,10 @@
 ## What is Serial Data?
 
-Serial Data follows the UART protocol. It is a stream of binary data that enters your computer inputted **one at a time**. Think of a series network of resistors sequentially stacked one by one all containing some information.
+Serial Data follows the UART protocol. It is a stream of binary data that enters your computer **one at a time**. Think of a series network of resistors sequentially stacked one by one all containing some information.
 
 ### Serial Parameters
 
-Each serial connection must have the correct parameters for proper communication:
+Each serial connection from one device to another must have the correct parameters for proper communication:
 
 - **COM Port**
 - **Baud Rate**
