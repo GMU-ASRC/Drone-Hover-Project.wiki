@@ -76,12 +76,25 @@ The 2.4Ghz radios are **blue** with four sets of **3x3 pins**, and an antenna st
 
 ![image](https://github.com/user-attachments/assets/6a7446fe-8483-431a-847d-d89a9389f356)
 
-### How are they *identified* within a network?
-Within the arrays, they have a predetermined number associated with them, but within the PuTTY they are identified using their call sign (name) or local identifier within the network(0....5..)
+### What is a Mesh Network?
+A mesh network is a local network comprised of nodes that communicate information to each other generally without a server. The network (in this case) is comprised of radios identified by a MAC address, a hardware identifier that, with the node id, distinguishes each radio from one another. 
+
+### Pros of a Mesh Network:
+This system makes it easy to communicate information between nodes 
+1. Nothing can generally get into a mesh network without trying to emulate the MAC addresses/general protocol
+2. Are very simple to form unlike WiFi and LTE protocols due to the infrastructure required to implement/access them
+3. Multiple nodes allow for redundant streams of data so if one is lost, it can be recovered somewhere else, kind 
+
+### Cons of a Mesh network:
+Scalability might be an issue with a mesh network because they are unable to access server information and need to be configured for localized information. 
+Nodes can't access larger databases/communicate within other users within a WiFi or LTE
+
+### How are nodes *identified* within a network (for our system)?
+If looking at the IR arrays via the TUI, they have a predetermined number associated with them, but within the PuTTY terminal they are identified using their call sign (name) or local identifier within the network(0....5..)
 
 ![image](https://github.com/user-attachments/assets/f33b861c-f525-456c-b2c4-f2c3df3a41d7)
 
-> Identifier of **radio "23"** is seen by the reception of the B transmitter of 23.
+> Identifier of **radio "23"** is seen by the reception of the B transmitter of local identifier 23.
 
 ![image](https://github.com/user-attachments/assets/8782dbc4-878d-45b9-a956-71a542e3a15c)
 
