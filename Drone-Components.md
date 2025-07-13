@@ -36,7 +36,7 @@ GPS (Global Positioning System) is a way to keep track of where your drone is at
 
 ![Untitled](https://github.com/user-attachments/assets/3b886d4c-534d-45ed-a195-8c49758eab12)
 
->Triangulation is the act of using three nodes to track the change in distance of an object to get a good idea of where it is relative to a space.
+>Triangulation is the act of using three or more nodes to track the change in distance of an object to get a good idea of where it is relative to a space.
 
 To achieve this, your drone connects to a satellite(s) and actively communicates where it's going via its motion (how long signals take to get to different satellites and back). 
 
