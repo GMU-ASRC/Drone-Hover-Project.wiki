@@ -1,8 +1,18 @@
 # Drone Components
-The drone (flight basket) we use to fly and do testing utilizes a number of components during operation and this wiki is to list each one and their corresponding function. 
+The drone (flight basket) we use to fly and do testing utilizes a number of components during operation and this wiki purpose is to list each one and their corresponding function. 
 
 ## Flight controller
-This component **controls the flight of the drone**. This is done through means **calculation** and sending the correct commands to the ESC. These calculations are based off IMU and GPS data. Examples of this could be stabilization or going to a waypoint
+### Main operations
+This component **controls the flight of the drone**. This is done through means **calculation** and sending the correct commands to the ESC. These calculations are based off **IMU** data . Examples of this could be stabilization during a windy day: A flight controller will act as a control system so it stays upright during flight. 
+
+(insert flight controller photo)
+
+### Other operations:
+Flight controllers can also act as processors, managing local data such as network information from radios other than telemetry and communication protocols working within the drone to source information to the PCBs. 
+
+![Untitled](https://github.com/user-attachments/assets/60999a1a-f58a-46c0-b29b-869a4dbfcf75)
+
+
 - Associated as the "Brain" of the drone
 - Does lots of heavy calculation
 - Complex infrastructure
