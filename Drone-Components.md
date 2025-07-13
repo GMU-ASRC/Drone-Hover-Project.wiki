@@ -129,5 +129,36 @@ The one that goes into the drone is red and contains a keyed connector that goes
 
 (insert radio 2 picture)
 
+## Range Finder
+### LiDAR sensor
+The Range finder on the drone goes on the bottom and determines how far off the ground the drone is. This is needed for altitude information when the drone is flying in **GPS denied** spaces. 
+(insert LiDAR sensor photo)
 
+### What is LiDAR?
+LiDAR is the same concept with radar but it uses **lasers** instead (high frequency light waves) that aren't visible to humans. Just like radar, LiDAR uses time shifting and doppler spectrums to get range and velocity information from a target. 
+
+![Untitled](https://github.com/user-attachments/assets/bdb05dd8-84ad-4f1e-baa8-340280af0f52)
+
+### Advantages and Disadvantages of LiDAR 
+The advantages of LiDAR vs radar is the precision. The lower beam width of lasers allow for more accurate depictions of the environment under the drone (if needed at all) and in some cases obstacle detection. 
+Where radar shines, however, is its range. Because of the high frequency of LiDAR, it is more subject to atmospheric interference and other small disturbances that can exponentially reduce the range and accuracy of the waves. 
+
+![Untitled](https://github.com/user-attachments/assets/756f558d-b44c-48f8-a83a-7335dc0c29da)
+
+## IR array
+### Binary sensor
+The sensor used on the drone to collect **GPS denied** direction information around it is the **IR sensor array**. The array consists of 20 IR sensors, 16 **receiving**, 4 **transmitting**. 
+
+For more information, read the *documentation on the IR array*.
+
+### What is an IR sensor. 
+An IR sensor is another form of EM energy used to get detection or range information of a target. It operates on the **infrared frequency** just outside the visible light spectrum.
+
+ 
+
+### How we use them?
+For our purposes, we use IR LEDs that encode information into the beams to communicate transmitter index for the radio mesh to keep track of. This keeps track of drone directions relative to one another within the system. 
+>For more information about the **radio mesh**, go to the *radio mesh network* section of this document. 
+
+![Untitled](https://github.com/user-attachments/assets/5d97021f-9ae5-485b-9e7b-831c01da40e5)
 
