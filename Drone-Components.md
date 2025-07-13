@@ -123,7 +123,7 @@ The telemetry or **SiK** radio operates at 915MHz, a common frequency for commer
 ### Mavlink protocol
 The Mavlink protocol manages the routing of information such as orientation, speed and range information. MavLink also manages GPS waypoint sending and geofence setting
 
-An example of this would be to tell a drone to maneuver to a waypoint. The protocol would convey the information properly by setting paths for drones to take, actively managing the orientation and speeds in real time for the best possible results. 
+An example of this would be to tell a drone to maneuver to a waypoint. The protocol would convey the information properly by setting paths for drones to take, actively managing the orientation and speed information in real time to set the best possible routes. 
 
 ![Untitled](https://github.com/user-attachments/assets/482010db-49bd-4196-9d57-78922e5b282c)
 
