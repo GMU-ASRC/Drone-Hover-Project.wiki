@@ -94,13 +94,13 @@ We also use the radios to **send commands** to a network
 >These commands will affect **all drones connected to the network** unless otherwise specified.
 
 ## Telemetry radio
-### functionality
+### Functionality
 The telemetry or **SiK** radio operates at 915MHz, a common frequency for commercial and military drones, and carries out Mavlink protocol commands.
 
 ### Mavlink protocol
-The Mavlink protocol manages waypoints and geofences in a network of drones connected to a ground station, as well as the information collected from other components. 
+The Mavlink protocol manages the routing of information such as orientation, speed and range information. MavLink also manages GPS waypoint sending and geofence setting
 
-An example of this would be to tell a drone to maneuver to a waypoint. The protocol would manage the ID of the drone, the current position, the waypoint as well as its orientation within the air. 
+An example of this would be to tell a drone to maneuver to a waypoint. The protocol would convey the information properly by setting paths for drones to take, actively managing the orientation and speeds in real time for the best possible results. 
 
 ![Untitled](https://github.com/user-attachments/assets/482010db-49bd-4196-9d57-78922e5b282c)
 
