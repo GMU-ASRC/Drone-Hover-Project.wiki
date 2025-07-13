@@ -81,13 +81,13 @@ A mesh network is a local network comprised of nodes that communicate informatio
 
 ### Pros of a Mesh Network:
 This system makes it easy to communicate information between nodes 
-1. Nothing can generally get into a mesh network without trying to emulate the MAC addresses/general protocol
+1. Nothing can generally get into a mesh network without trying to emulate the MAC addresses/general protocol (besides general interference of course)
 2. Are very simple to form unlike WiFi and LTE protocols due to the infrastructure required to implement/access them
-3. Multiple nodes allow for redundant streams of data so if one is lost, it can be recovered somewhere else, kind 
+3. Multiple nodes allow for redundant streams of data so if one is lost, it can be recovered somewhere else, like a web of streams all being sent together. 
 
 ### Cons of a Mesh network:
-Scalability might be an issue with a mesh network because they are unable to access server information and need to be configured for localized information. 
-Nodes can't access larger databases/communicate within other users within a WiFi or LTE
+Scalability might be an issue with a mesh network because nodes are unable to access server information due to their localized nature.
+Nodes can't access larger databases/communicate to other users within a WiFi or LTE network.
 
 ### How are nodes *identified* within a network (for our system)?
 If looking at the IR arrays via the TUI, they have a predetermined number associated with them, but within the PuTTY terminal they are identified using their call sign (name) or local identifier within the network(0....5..)
