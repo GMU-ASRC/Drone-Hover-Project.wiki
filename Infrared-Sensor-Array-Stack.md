@@ -27,7 +27,7 @@ The array is to be placed in stack like fashion on the drone. However, the array
 ![image](https://github.com/user-attachments/assets/ee5b8b62-46ba-4ece-a46f-b133063d7f74)
 
 ### How to interpret the array shown in the PuTTY terminal?
-Each **element** in the array corresponds to a **receiver(( in the array. Index 0 corresponds with receiver 0 up until 15. Within each index, there will be a transmitter identification, as in, if a receiver gets a signal from a transmitter element, it will label it as the identifier of the radio (EX: 23) followed by the letter of transmitter it is within the array (A-D).
+Each **element** in the array corresponds to a **receiver** in the array. Index 0 corresponds with receiver 0 up until 15. Within each index, there will be a transmitter identification, as in, if a receiver gets a signal from a transmitter element, it will label it as the identifier of the radio (EX: 23) followed by the letter of transmitter it is within the array (A-D).
 
 ![image](https://github.com/user-attachments/assets/c69515af-4c5a-40dd-b8c0-d37d8fb4a721)
 
