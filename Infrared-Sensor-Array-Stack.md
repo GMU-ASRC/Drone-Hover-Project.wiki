@@ -15,7 +15,7 @@ The array we were given is circular, with an RX(receive) element spaced in unifo
 ![image](https://github.com/user-attachments/assets/8e038317-e5a4-4a37-ba65-0e7d0a4b928d)
 
 ### IR sensor Stack
-The array is to be placed in stack like fashion on the drone. However, it can operate without it provided it has a **base** with batteries, a **flight controller**, and **2.4Ghz Radio**.
+The array is to be placed in stack like fashion on the drone. However, the array can operate without it provided it has a **base** with batteries, a **flight controller**, and **2.4Ghz Radio**.
 
 ![image](https://github.com/user-attachments/assets/757b5b8e-3eab-4ff8-a991-83083231cda4)
 
