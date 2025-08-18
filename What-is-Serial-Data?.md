@@ -17,7 +17,7 @@ Each serial connection from one device to another must have the correct paramete
 
 
 ### UART Communication
-As stated before, UART is a communication protocol used to *sort* information throughout a **digital system**
+As stated before, UART is a communication protocol used to *sort* and *transmit* information throughout a **digital system**
 
 - COM port is the "identifier" of your device, it will show up when you plug it in
 - The **number of bits** in each sequence is defined by the **data bits**.
