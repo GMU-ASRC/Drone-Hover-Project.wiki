@@ -152,15 +152,16 @@ Examples of high level controllers:
 - Raspberry Pi 3-5
 - Raspberry Pi compute module
 - Jetson Nano
+
 ![Untitled](https://github.com/user-attachments/assets/fd46b040-641c-4d47-8c88-976a6074c931)
 
 
 ### Middle calculation for higher volume processing (VIO)
-We will be specifically researching this implementation for our VIO navigation. This middle man is used to take camera and other component data and process it into commands the flight controller can understand for movement. Essentially, we will be researching different controllers that incorporate all of the mathematical methods discussed in this wiki such that it checks off all of the constraints we have set for our drone such as power, computation and timely/effective execution.
-Examples of VIO controllers
-- PIX4 VIO 
+We will be specifically researching this implementation for our VIO navigation. This middle man is used to take camera and other component data and process it into commands the flight controller can understand for movement. Essentially, we will be researching different controllers that incorporate all of the mathematical methods discussed in this wiki such that it checks off all of the constraints we have set for our drone such as power, computation and timely/effective execution. Though there isn't a single component that fufills all roles, there is a robust pipeline that can be referenced. 
 
-![Untitled](https://github.com/user-attachments/assets/3ca00126-c59b-4ae8-865d-d254b47a32d0)
+
+<img width="248" height="203" alt="Untitled" src="https://github.com/user-attachments/assets/b3696f3b-8adb-4ab0-bb46-d50e9dc2a7f8" />
+
 
 ### Fast low level processing
-While this implementation is optional, we can deploy hardware like FPGAs to process inserted signals via a look up table (LUT). This would the the fastest processing technique outside of a GPU. Although it requires less power than a GPU, it is hard to describe hardware at such a level in an FPGA for this high volume of data. 
+While this implementation is optional, we can deploy hardware like FPGAs to process inserted signals via a look up table (LUT). This would the the fastest processing technique outside of a GPU. Although it requires less power than a GPU, it is hard to describe hardware at such a level in an FPGA for this high volume of data. This part can be very useful for providing better transitions within the fusion processes in terms of being the first line of defense for noisy samples. 
