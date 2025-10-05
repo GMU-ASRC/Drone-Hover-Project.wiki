@@ -66,7 +66,15 @@ Deep learning aspects is where ML comes into play here. Utilizing large data set
 
 >In the context of our project, we will be using it for identification and optimizing the results/cut the processing power needed for each image. If we can train our device on the environment preliminarily, we can cut down the active processing needed to gather all information for effective navigation. 
 
-### Classical control techniques
+### Control Algorithms
+Within the drone itself, it uses control algorithms for stabilization. We will be using the same ideas bridging the already processed image to the output of current direction and velocity. 
+
+We don't necessarily have to design a controller for our application (in fact we shouldn't), however having an understanding of the math behind it is essential for determining the right product for our design.
+
+### Block diagrams
+We will be simplifying most calculations and functions to blocks and connecting them with arrows to show the sequence of the calculation process. This helps engineers understand the system whilst leaving in the most crucial information without convoluting the idea.
+
+
 
 ## Components
 ### Camera
