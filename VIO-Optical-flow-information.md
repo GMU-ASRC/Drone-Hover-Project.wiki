@@ -208,3 +208,4 @@ Robot Operating System, or ROS is a tool used to make a common high level infras
 >In our case, we will use ROS to simulate the relationship between our camera's input and IMU data to gather system constraints. 
 
 ### Software for real life implementation
+
