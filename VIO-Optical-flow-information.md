@@ -72,9 +72,13 @@ Within the drone itself, it uses control algorithms for stabilization. We will b
 We don't necessarily have to design a controller for our application (in fact we shouldn't), however having an understanding of the math behind it is essential for determining the right product for our design.
 
 ### Block diagrams
-We will be simplifying most calculations and functions to blocks and connecting them with arrows to show the sequence of the calculation process. This helps engineers understand the system whilst leaving in the most crucial information without convoluting the idea.
+We will be simplifying most calculations and functions of VIO to blocks and connecting them with arrows to show the sequence of the calculation process. This helps engineers understand the system whilst leaving in the most crucial information without further confusing the idea.
 
+<img width="300" height="150" alt="Block-Reduction-Technique" src="https://github.com/user-attachments/assets/d0e70c17-24fc-478e-a19f-7dd719f7ebd4" />
 
+The system above represents a feed back loop that has an input variable, in our case it's the camera, and the output is some actuation, in our case, its movement. The system above essential takes the output, compares it to the input, and applies transformations to get closer to that output. We will be implementing this idea (as well as other advanced techniques) to synthesize/add precision to our desired output. 
+
+>This is just a high level overview of controls to apply intuition in examining different systems, not needed for the actual product. 
 
 ## Components
 ### Camera
