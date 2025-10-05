@@ -121,12 +121,46 @@ Stereo cameras provide depth information (3D) and try to cut out the middle man 
 ![Untitled](https://github.com/user-attachments/assets/c3402fdf-3f35-49df-90dc-fcd25b5b6a75)
 
 ### LiDAR
-LiDAR is used for altitude estimation and precise, low range obstacle detection for constraints requiring higher quality data with lower processing. This can be integrated via fusion with different sets of data, and can be used to give a better output for camera data. Think of it as providing less frequent patches within an image filled with holes or points of uncertainty, LiDAR can help mitigate some of that
+LiDAR is used for altitude estimation and precise, low to mid range obstacle detection for constraints requiring higher quality data with lower processing. Lasers are used to create a map of intensity via how long it takes for them to travel back to the transducer. This can be integrated via fusion with different sets of data, and can be used to give a better output for camera data. Think of it as providing less frequent patches within an image filled with holes or points of uncertainty, LiDAR can help mitigate some of that
 
 ![images](https://github.com/user-attachments/assets/2425001d-f822-494a-b406-9b1217f0e958)
 
+>To learn more about [LiDAR](Drone-Components) visit the Wiki!
 
-To learn more about [LiDAR](Drone-Components) visit the Wiki!
 
 ### Controllers
-The system architecture is broken down into different linked controllers that work to synthesize all information exposed to the drone. In this case it is the 
+The system architecture is broken down into different linked controllers that work to synthesize all information exposed to the drone. There are layers to the processing that directly correlate to the level of the hardware itself
+
+### Low level control
+Typically handled by the ESC of the drone, PWM commands are sent to the drone via the flight controller's calculations for stabilization and movement. To learn more about the [ESC](Drone-Components), visit the wiki. 
+
+For other sensors, there is usually an internal micro-controller that handles low level data processing as well as analog to digital conversion. These can include the following:
+- STM microcontrollers
+- 8 bit Arduino Nano controllers
+- ESP32 WiFi boards with built in bluetooth and RF communications
+
+![Untitled](https://github.com/user-attachments/assets/acf96512-3193-481e-a7fa-c58a262adb57)
+
+### Higher level component control
+While there are micro controllers that can handle multiple sensors at once, when dealing with multiple hardware interfaces, it is better to have a powerful chip that can fulfill computation and volume constraints. This is where your flight controller and Raspberry Pi come into play. Though used for slightly different applications (flight controller for hardware interfacing and control calculation, Pi for communication and external data monitoring), they essentially serve similar roles in handling networks of sensors and the data that comes from them. 
+
+An example of this is when the flight controller handles data from components such as the IMU, RC controller, external telemetry calculations etc, and processes it all to movement via it's propellers. The FC takes all the data surrounding it and translates it to forms of communication other components can understand, such as PWM for the ESC. This is integral to translating the VIO output to physical movement. 
+
+Examples of high level controllers:
+- STM32 (industrial applications)
+- [Flight controller](Drone-Components)
+- Raspberry Pi 3-5
+- Raspberry Pi compute module
+- Jetson Nano
+![Untitled](https://github.com/user-attachments/assets/fd46b040-641c-4d47-8c88-976a6074c931)
+
+
+### Middle calculation for higher volume processing (VIO)
+We will be specifically researching this implementation for our VIO navigation. This middle man is used to take camera and other component data and process it into commands the flight controller can understand for movement. Essentially, we will be researching different controllers that incorporate all of the mathematical methods discussed in this wiki such that it checks off all of the constraints we have set for our drone such as power, computation and timely/effective execution.
+Examples of VIO controllers
+- PIX4 VIO 
+
+![Untitled](https://github.com/user-attachments/assets/3ca00126-c59b-4ae8-865d-d254b47a32d0)
+
+### Fast low level processing
+While this implementation is optional, we can deploy hardware like FPGAs to process inserted signals via a look up table (LUT). This would the the fastest processing technique outside of a GPU. Although it requires less power than a GPU, it is hard to describe hardware at such a level in an FPGA for this high volume of data. 
