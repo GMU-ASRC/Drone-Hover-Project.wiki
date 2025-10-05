@@ -146,6 +146,8 @@ While there are micro controllers that can handle multiple sensors at once, when
 
 An example of this is when the flight controller handles data from components such as the IMU, RC controller, external telemetry calculations etc, and processes it all to movement via it's propellers. The FC takes all the data surrounding it and translates it to forms of communication other components can understand, such as PWM for the ESC. This is integral to translating the VIO output to physical movement. 
 
+>We will be using the Raspberry pi to capture wireless telemetry data of the drone for system diagnostics during testing. This can include motor performance, battery level, stability, camera quality and potentially quality of VIO pipeline outputs. 
+
 Examples of high level controllers:
 - STM32 (industrial applications)
 - [Flight controller](Drone-Components)
@@ -157,7 +159,8 @@ Examples of high level controllers:
 
 
 ### Middle calculation for higher volume processing (VIO)
-We will be specifically researching this implementation for our VIO navigation. This middle man is used to take camera and other component data and process it into commands the flight controller can understand for movement. Essentially, we will be researching different controllers that incorporate all of the mathematical methods discussed in this wiki such that it checks off all of the constraints we have set for our drone such as power, computation and timely/effective execution. Though there isn't a single component that fufills all roles, there is a robust pipeline that can be referenced. 
+We will be specifically researching this implementation for our VIO navigation. This middle man is used to take camera and other component data and process it into commands the flight controller can understand for movement. Essentially, we will be researching different controllers that incorporate all of the mathematical methods discussed in this wiki such that it checks off all of the constraints we have set for our drone such as power, computation and timely/effective execution. 
+>Though there isn't a single component that fufills all roles, there is a robust pipeline that can be referenced. 
 
 
 <img width="248" height="203" alt="Untitled" src="https://github.com/user-attachments/assets/b3696f3b-8adb-4ab0-bb46-d50e9dc2a7f8" />
@@ -167,3 +170,41 @@ We will be specifically researching this implementation for our VIO navigation. 
 While this implementation is optional, we can deploy hardware like FPGAs to process inserted signals via a look up table (LUT). This would the the fastest processing technique outside of a GPU. Although it requires less power than a GPU, it is hard to describe hardware at such a level in an FPGA for this high volume of data. This part can be very useful for providing better transitions within the fusion processes in terms of being the first line of defense for noisy samples. 
 
 ![Untitled](https://github.com/user-attachments/assets/2865dcbb-0cdf-48ba-8981-01c7403cbc80)
+
+>This can be a powerful tool, however with our current time constraint and experience, this will be hard to implement. 
+
+## Software Implementations
+
+### Simulation
+Simulation is a must have for this project. We need to gather as much data as possible to come up with design constraints, possible discrepancies, and most important, system characteristics to different inputs. We need to understand the subject as much as possible before building stage so the amount of times we iterate can be mitigated (time is not on our side).
+
+### Simulations
+The different systems we will be simulating can consist of the following:
+- Controls
+- Communications
+- Image processing
+- Drone movement in different conditions
+- Internal drone communications (
+- VIO pipeline
+
+### Simulation software
+There are many different software packages we can use for mathematical, system modeling and organization, this includes the following:
+- Python
+- ROS
+- MATLAB
+- Docker
+- Netlogo
+
+### Python 
+Python is a great tool to use for developers with a limited skill set. It the first technical class engineers at George Mason take and has many packages such as SymPy, Matplotlib, Pandas, and NumPy. Most libraries used for mathematical modeling and plotting use C libraries for multi-threaded calculations, which fast track data synthesis for near real time processing, however it isn't the most suited for such a role. 
+
+<img width="335" height="150" alt="Untitled" src="https://github.com/user-attachments/assets/0ce780ea-297e-45a7-8334-bfca09375c34" />
+
+### ROS
+Robot Operating System, or ROS is a tool used to make a common high level infrastructure for the scripts associated with its parts. For instance, a typical robot has an ESC, camera, IMU and communications device. ROS takes the scripts associated with each part's function and makes a high level network that allows for advanced system analysis and simulation. Lets say you want to simulate where your robot will go based off certain sensor calibrations or RC inputs, ROS can take one bit of information and make a whole new device without deploying in real life. 
+
+<img width="437" height="115" alt="Untitled" src="https://github.com/user-attachments/assets/b31c159f-4767-45c0-920e-a55e0dcbe489" />
+
+>In our case, we will use ROS to simulate the relationship between our camera's input and IMU data to gather system constraints. 
+
+### Software for real life implementation
