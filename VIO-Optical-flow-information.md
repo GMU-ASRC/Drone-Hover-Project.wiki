@@ -165,3 +165,5 @@ We will be specifically researching this implementation for our VIO navigation. 
 
 ### Fast low level processing
 While this implementation is optional, we can deploy hardware like FPGAs to process inserted signals via a look up table (LUT). This would the the fastest processing technique outside of a GPU. Although it requires less power than a GPU, it is hard to describe hardware at such a level in an FPGA for this high volume of data. This part can be very useful for providing better transitions within the fusion processes in terms of being the first line of defense for noisy samples. 
+
+![Untitled](https://github.com/user-attachments/assets/2865dcbb-0cdf-48ba-8981-01c7403cbc80)
