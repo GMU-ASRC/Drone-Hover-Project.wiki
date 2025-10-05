@@ -6,6 +6,7 @@ Ego motion is the idea of self direction that only allows calculation to be done
 
 We want to add to the drone's hardware footprint to take these calculations and develop control techniques to increase trajectory and spacial awareness. The overall goal of this research line is to implement autonomous behaviors such as milling and navigation to satisfy new requirements for applications in defense and homeland security. 
 
+![images](https://github.com/user-attachments/assets/969bd0e7-6c6d-4eb7-b887-7b97e1b6acf2)
 
 
 
@@ -36,7 +37,34 @@ Typically when an image is taken, there is distortion due to the curvature or fi
 
 <img width="300" height="150" alt="Vm66j" src="https://github.com/user-attachments/assets/c702dab1-acee-44ba-a3f0-6f4f436c0cc4" />
 
+### Disturbances within an image 
+Disturbances within an image can seriously affect the output of the VIO processor. Having as high of visual quality as possible is integral to the way the drone moves efficiently to reduce power consumption and time navigating. 
+
+Disturbances can contain the following:
+- Visual noise
+- Distortions (previously mentioned)
+- cleanliness of the lens
+- quality of the camera (or lack there of)
+- processing power/speed
+
+
+There are numerous processing techniques that try to eliminate these disturbances, however some of them aren't cost affective or suitable for our applications. These constraints will be further researched. 
+
+![Untitled](https://github.com/user-attachments/assets/fb5b1009-1d00-416d-add8-1258fac8024f)
+
+
+### Computer Vision
+Computer Vision or "CV" for short is a method to optimally identify objects/live organisms based off their feature points. Generally CV's purpose is to classify objects the same way humans do, usually through pattern recognition and perception, even though this isn't usually the case. CV is a direct application to machine learning as the technique is linked to finding mathematical similarities between large datasets of specifically images. 
+
+### Math behind CV
+All though the method typically uses machine learning, the underlying math is typically found in undergrad-masters level computer science classes. 
 
 ## Components
 ### Camera
-Cameras typically used in VIO are a combination of depth cameras and high quality digital cameras. VIO needs to know where it is in 3D space relative to other objects. 
+There are two types of cameras used for VIO applications: 
+- Monocular
+- Stereo
+- RGB-D
+
+### Monocular Camera
+Monocular cameras collect data with a single lens. They deploy techniques to rectify an image from distortion. 
