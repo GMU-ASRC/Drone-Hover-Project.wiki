@@ -87,12 +87,18 @@ Fusion is the idea of combining data at different speeds and smoothing it over t
 
 >This is a sort of training technique of the drone that builds its own "intuition" over time. However, this is not intuition via deep learning, it is a control/filter technique known as "state estimation."
 
-## Components
+Examples of these control techniques include the following:
+- Kalman filters
+- vSLAM
+- Optical flow
+
+## Hardware associated with VIO
 ### Camera
-There are two types of cameras used for VIO applications: 
+There are three types of cameras used for VIO applications: 
 - Monocular
 - Stereo
 - RGB-D
 
-### Monocular Camera
-Monocular cameras collect data with a single lens. They deploy techniques to rectify an image from distortion. 
+Monocular cameras collect data with a single lens. This data is two dimensional and needs to be converted to three dimensional spacial awareness. This is one of the downsides to a monocular camera, however, it is low power and optimal for our drones. Models from external processors can be used to do these calculations, and one branch of this research will be determining the ratio of how sophisticated the camera vs it's processor has to be for optimal results. 
+
+Stereo cameras provide depth and try to cut out the middle man as much as possible. This would be optimal if we had the infrastructure to deploy such a camera, however, even if we did, the speed of a stereo camera is limited and though it can provide more information without as much processing, it is simply can't capture at the rate or range we need. 
