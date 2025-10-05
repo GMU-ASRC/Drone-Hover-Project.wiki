@@ -6,7 +6,7 @@ Ego motion is the idea of self direction that only allows calculation to be done
 
 We want to add to the drone's hardware footprint to take these calculations and develop control techniques to increase trajectory and spacial awareness. The overall goal of this research line is to implement autonomous behaviors such as milling and navigation to satisfy new requirements for applications in defense and homeland security. 
 
-<img width="600" height="300" alt="algorithms-18-00019-g001" src="https://github.com/user-attachments/assets/57ad8109-6d2c-4097-becf-c82e16f46695" />
+
 
 
 # Mission statement
@@ -17,6 +17,11 @@ We want to add to the drone's hardware footprint to take these calculations and 
 
 Visual Inertial Odometry (VIO) is a control technique that takes the data from a drone's IMU and advanced camera and calculates heading information in discrete time intervals.  
 
+## Mathematical overview
+VIO uses certain control techniques to generate spacial awareness by taking frame by frame pictures and samples of its environmnent and movement. This is done through means of linear algebra, Laplace analysis, physics and signal processing (not independent of one another). 
+
+Here is a typical block diagram of VIO
+
 ## Components
-
-
+### Camera
+Cameras typically used in VIO are a combination of depth cameras and high quality digital cameras. VIO needs to know where it is in 3D space relative to other objects. 
