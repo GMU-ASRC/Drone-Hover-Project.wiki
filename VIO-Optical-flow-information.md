@@ -25,7 +25,7 @@ Here is a typical block diagram of VIO
 
 <img width="600" height="300" alt="algorithms-18-00019-g001" src="https://github.com/user-attachments/assets/57ad8109-6d2c-4097-becf-c82e16f46695" />
 
-## Inputs
+
 ### Camera Inputs
 The camera uses distinct pixles frame by frame to calculate change in motion and trajectory. These pixels are known as **feature data**, or pixels that contain sharp contrasts relative to the rest. Feature data is taken in as an (x, y) coordinate and translated to a position in 3D space, specifically Cartesian, polar and velocity vectors.
 
