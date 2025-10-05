@@ -1,18 +1,28 @@
 # Overview
 
-Within the last month, we have been tasked with implementing a new method of autonomous navigation and real time processing. The current age of drone deployment has dictated that we get rid of GPS based navigation due to its heavy reliance on external communication, which is very easily disposable to jamming and cyber attacks. 
+When humans drive cars, they usually use GPS to get directions, but if the GPS suddenly stops working, it's usually not the end of the world - it's not like losing GPS should cause someone to crash. Drones are a different story: Because they're in the air, drones are subject to drift. Whether it's the wind, or just not being precise enough with the control stick, one can't just assume a drone will just stay still on its own, without any control inputs. Autonomous drones use GPS to get their global position, and correct for drift. If it detects that its going off course, it can figure out what direction it needs to go to get back on course. And it can autonomously hover in one place, even in strong winds, all thanks to GPS.
 
-Ego motion is the idea of self direction that only allows calculation to be done internally, without external telemetry monitoring or way point navigation. There are certain components that already track the motion of the drone such as the inertial measurement unit (IMU), containing an accelerometer and gyroscope to track linear and axial motion. For more information on IMUs, look at [this wiki](Drone-Components).
+But what if you don't have GPS, or any other way to get your position in a global reference frame?
 
-We want to add to the drone's hardware footprint to take these calculations and develop control techniques to increase trajectory and spacial awareness. The overall goal of this research line is to implement autonomous behaviors such as milling and navigation to satisfy new requirements for applications in defense and homeland security. 
+You might be thinking, "Where on Earth is there no GPS/Glonass coverage? I thought GPS worked everywhere". There are several places where there's spotty or no GPS coverage: Indoors, underground (yes, [people fly drones in caves and sewers](https://www.flyability.com/sewer-drones)), and in hostile environments where GPS signals may be jammed or spoofed. 
+
+We have been tasked with flying drones **autonomously**, but ***without GPS***.
+
+At a bare minimum, we'd like to know the quadcopter's *speed* and *heading*. This is what we need to be able to perform basic autonomous flights (i.e. have the drone fly roughly where we want it to).
+
+There are two major goalposts that we'd like to reach:
+
+1. Have a drone hover in-place without GPS
+2. Execute a *milling* behavior using a swarm of drones (without GPS, of course.)
+  * The bare minimum capabilities needed for milling are that a robot must be able to sense if it can "see" another friendly robot within its field-of-view (FOV), and also move forwards and turn at a specific speed and turning rate.
+
+This document will outline some of the technologies and techniques that we may need to use to achieve this.
 
 ![images](https://github.com/user-attachments/assets/969bd0e7-6c6d-4eb7-b887-7b97e1b6acf2)
 
+## Mission statement
 
-
-# Mission statement
-
-## Develop a real time visual control techniques to autonomously navigate an enclosed area on a modest drone. 
+> Develop hardware, software, and control algorithms to perform autonomous flight on a drone.
 
 # Visual Inertial Odometery
 
