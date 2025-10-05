@@ -57,7 +57,16 @@ There are numerous processing techniques that try to eliminate these disturbance
 Computer Vision or "CV" for short is a method to optimally identify objects/live organisms based off their feature points. Generally CV's purpose is to classify objects the same way humans do, usually through pattern recognition and perception, even though this isn't usually the case. CV is a direct application to machine learning as the technique is linked to finding mathematical similarities between large datasets of specifically images. 
 
 ### Math behind CV
-All though the method typically uses machine learning, the underlying math is typically found in undergrad-masters level computer science classes. 
+All though the method uses machine learning, the underlying math is typically found in undergrad-masters level computer science classes. 
+- Convolutional Neural Networks (Convolution)
+- Advanced Linear Algebra techniques such as weighted sums and moving averages
+- Statistical modeling
+
+Deep learning aspects is where ML comes into play here. Utilizing large data sets and applying correlations is where large infrastructure is needed to gather accurate results. 
+
+>In the context of our project, we will be using it for identification and optimizing the results/cut the processing power needed for each image. If we can train our device on the environment preliminarily, we can cut down the active processing needed to gather all information for effective navigation. 
+
+### Classical control techniques
 
 ## Components
 ### Camera
