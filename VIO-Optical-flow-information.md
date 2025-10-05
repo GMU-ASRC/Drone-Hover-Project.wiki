@@ -80,6 +80,13 @@ The system above represents a feed back loop that has an input variable, in our 
 
 >This is just a high level overview of controls to apply intuition in examining different systems, not needed for the actual product. 
 
+### Fusion
+Fusion is the idea of combining data at different speeds and smoothing it over time. For instance, your IMU data and your camera data will be coming in at different rates and qualities. Effectively managing the flow of this data is integral to your output motion. The overall idea is that your IMU data will be nosier and streamed faster since it is a direct result of internal mechanical actuation. The system will use a control system (as discussed above) containing filters and other active controllers to smooth this data and use it as reference for the next calculations. 
+
+![Untitled](https://github.com/user-attachments/assets/9278d333-4af4-4e87-99ef-75ca8a0bcb2b)
+
+>This is a sort of training technique of the drone that builds its own "intuition" over time. However, this is not intuition via deep learning, it is a control/filter technique known as "state estimation."
+
 ## Components
 ### Camera
 There are two types of cameras used for VIO applications: 
