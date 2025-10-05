@@ -66,6 +66,14 @@ Deep learning aspects is where ML comes into play here. Utilizing large data set
 
 >In the context of our project, we will be using it for identification and optimizing the results/cut the processing power needed for each image. If we can train our device on the environment preliminarily, we can cut down the active processing needed to gather all information for effective navigation. 
 
+### Optical Flow
+Optical flow is the most powerful technique used when extracting essential data from the camera/IMU and using it in an effective manner. Without any deep learning CV techniques, we can use optical flow to process changes in motion using previously mentioned mathematics.
+
+Optical flow captures apparent motion by evaluating feature points in an image and making what's known as a "motion field." This is done through a means of tracking brightness patterns. Optical flow is the metric used to measure these brightness patterns pixel by pixel, and is determined by the relative change in brightness amongst a range of pixels. The quality of the pixels changes over time, so we will discuss methods to quantify this quality later in the wiki.
+
+![Untitled](https://github.com/user-attachments/assets/6b3f091a-ad12-4136-af8c-8677796b79b5)
+
+
 ### Control Algorithms
 Within the drone itself, it uses control algorithms for stabilization. We will be using the same ideas bridging the already processed image to the output of current direction and velocity. 
 
@@ -81,7 +89,9 @@ The system above represents a feed back loop that has an input variable, in our 
 >This is just a high level overview of controls to apply intuition in examining different systems, not needed for the actual product. 
 
 ### Fusion
-Fusion is the idea of combining data at different speeds and smoothing it over time. For instance, your IMU data and your camera data will be coming in at different rates and qualities. Effectively managing the flow of this data is integral to your output motion. The overall idea is that your IMU data will be nosier and streamed faster since it is a direct result of internal mechanical actuation. The system will use a control system (as discussed above) containing filters and other active controllers to smooth this data and use it as reference for the next calculations. 
+Fusion is the idea of combining data at different speeds and smoothing it over time. For instance, your IMU data and your camera data will be coming in at different rates and qualities. Effectively managing the flow of this data is integral to your output motion. The overall notion is that your IMU data will be nosier and streamed faster since it is a direct result of internal mechanical actuation. The system will use a control system (as discussed above) containing filters and other active controllers to smooth this data and use it as reference for the next calculations. 
+
+As stated before, in determining optical flow metrics, the quality of the camera data is going to heavily vary. Deploying fusion control techniques will allow for the mitigation or prediction of the noise itself. 
 
 ![Untitled](https://github.com/user-attachments/assets/9278d333-4af4-4e87-99ef-75ca8a0bcb2b)
 
@@ -99,6 +109,24 @@ There are three types of cameras used for VIO applications:
 - Stereo
 - RGB-D
 
+### Monocular Camera
 Monocular cameras collect data with a single lens. This data is two dimensional and needs to be converted to three dimensional spacial awareness. This is one of the downsides to a monocular camera, however, it is low power and optimal for our drones. Models from external processors can be used to do these calculations, and one branch of this research will be determining the ratio of how sophisticated the camera vs it's processor has to be for optimal results. 
 
-Stereo cameras provide depth and try to cut out the middle man as much as possible. This would be optimal if we had the infrastructure to deploy such a camera, however, even if we did, the speed of a stereo camera is limited and though it can provide more information without as much processing, it is simply can't capture at the rate or range we need. 
+![Untitled](https://github.com/user-attachments/assets/520272b1-d5dc-47ad-a182-02783ab2d66f)
+
+
+### Stereo Camera
+Stereo cameras provide depth information (3D) and try to cut out the middle man as much as possible. This is done via the relative change between two sensors. This would be optimal if we had the infrastructure to deploy such a camera, however, even if we did, the speed of a stereo camera is limited and though it can provide more depth information without as much processing, it is simply can't capture at the rate or range we need. Perhaps we can combine this with another high quality camera if possible as a hybrid system, but it is subject to research.
+
+![Untitled](https://github.com/user-attachments/assets/c3402fdf-3f35-49df-90dc-fcd25b5b6a75)
+
+### LiDAR
+LiDAR is used for altitude estimation and precise, low range obstacle detection for constraints requiring higher quality data with lower processing. This can be integrated via fusion with different sets of data, and can be used to give a better output for camera data. Think of it as providing less frequent patches within an image filled with holes or points of uncertainty, LiDAR can help mitigate some of that
+
+![images](https://github.com/user-attachments/assets/2425001d-f822-494a-b406-9b1217f0e958)
+
+
+To learn more about [LiDAR](Drone-Components) visit the Wiki!
+
+### Controllers
+The system architecture is broken down into different linked controllers that work to synthesize all information exposed to the drone. In this case it is the 
