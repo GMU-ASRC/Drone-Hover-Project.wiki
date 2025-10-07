@@ -183,7 +183,7 @@ While this implementation is optional, we can deploy hardware like FPGAs to proc
 
 >This can be a powerful tool, however with our current time constraint and experience, this will be hard to implement. 
 
-## Software Implementations
+## Software Simulation Implementations
 
 ### Simulation
 Simulation is a must have for this project. We need to gather as much data as possible to come up with design constraints, possible discrepancies, and most important, system characteristics to different inputs. We need to understand the subject as much as possible before building stage so the amount of times we iterate can be mitigated (time is not on our side).
@@ -208,14 +208,40 @@ There are many different software packages we can use for mathematical, system m
 ### Python 
 Python is a great tool to use for developers with a limited skill set. It the first technical class engineers at George Mason take and has many packages such as SymPy, Matplotlib, Pandas, and NumPy. Most libraries used for mathematical modeling and plotting use C libraries for multi-threaded calculations, which fast track data synthesis for near real time processing, however it isn't the most suited for such a role. 
 
-<img width="335" height="150" alt="Untitled" src="https://github.com/user-attachments/assets/0ce780ea-297e-45a7-8334-bfca09375c34" />
+<img width="300" height="168" alt="Untitled" src="https://github.com/user-attachments/assets/1d16e99b-9375-4a66-81b4-ab87f134152b" />
 
-### ROS
+### ROS Simulation
 Robot Operating System, or ROS is a tool used to make a common high level infrastructure for the scripts associated with its parts. For instance, a typical robot has an ESC, camera, IMU and communications device. ROS takes the scripts associated with each part's function and makes a high level network that allows for advanced system analysis and simulation. Lets say you want to simulate where your robot will go based off certain sensor calibrations or RC inputs, ROS can take one bit of information and make a whole new device without deploying in real life. 
 
-<img width="437" height="115" alt="Untitled" src="https://github.com/user-attachments/assets/b31c159f-4767-45c0-920e-a55e0dcbe489" />
+![Untitled](https://github.com/user-attachments/assets/556b0a5f-daef-45a8-8c33-8e403648c787)
 
 >In our case, we will use ROS to simulate the relationship between our camera's input and IMU data to gather system constraints. 
 
-### Software for real life implementation
+## Software for real life implementation
+In our case, we need various software to control and monitor the drone during flight. We usually take most of the software used to simulate and implement it for real life data tracking with the use of slightly different libraries.
+
+For instance, we will continue to use the following for controls and monitoring:
+- ROS
+- Python
+- Mission Planner or QGC
+
+### ROS
+Like the simulation, ROS monitors the diagnostics/telemetry of the various components connected to the robot such as motor speed, linear speed, rotation, GPS position, battery level, etc.
+
+The Robot Operating System (ROS) is a software framework used to connect and coordinate the many parts of a robot. Instead of writing one large program that tries to handle everything, ROS lets you split the robot’s functions into smaller, specialized programs called nodes.
+
+Each node handles a specific task — for example, one node might read data from a LiDAR sensor, another might control the motors through PWM signals, and another might handle camera input. These nodes communicate with each other through a network of messages, allowing the robot’s sensors, controllers, and decision-making systems to work together smoothly.
+
+For instance, if a LiDAR sensor detects an obstacle, its node can send that information to the control node. The control node can then react by stopping or adjusting the motor output through the ESC. This structure makes it easier to design, test, and modify complex robotic systems without rewriting everything from scratch.
+
+<img width="284" height="178" alt="Untitled" src="https://github.com/user-attachments/assets/3a4dbfa8-21f4-43bf-b434-d282c77e9d72" />
+
+### Mission planner and Queue Ground Control
+Mission Planer and QGC are known as "ground control station user interfaces" or GCS for short. Like ROS, they are ways to monitor telemetry and diagnostics on a single user interface of a drone, however the only method connecting all components on the drone is the flight controller firmware itself. This is better for a drone than having to connect nodes and topics in ROS since the control techniques to stabilize a drone are more complicated in three space and there are more variables to manage. 
+
+Components like the IMU and LiDAR are instead written in a configuration file with tuned parameters within the software, and scripts are more likely given to an external Raspberry Pi on the drone for more advanced behaviors. The primary uses of GCS is mainly sending waypoints and monitoring position data, and all scripts used to execute those are again issued on a Pi that then sends control signals to the flight controller that manages all internal communications unlike ROS that handles all communications within a robot. 
+
+![Untitled](https://github.com/user-attachments/assets/66a1a09d-945c-4e6e-8092-f4de91fafc78)
+
+
 
