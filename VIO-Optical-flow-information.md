@@ -244,4 +244,21 @@ Components like the IMU and LiDAR are instead written in a configuration file wi
 ![Untitled](https://github.com/user-attachments/assets/66a1a09d-945c-4e6e-8092-f4de91fafc78)
 
 
+# The project
+
+## Introduction
+Our plan for the AFCENT line of research is to use VIO and CV to stabilize the drone mid air, then have it move around the room.
+
+
+## First steps:
+We plan on using the Orbs to carry out the behaviors and we have to modify the infrastructure they work on to navigate without GPS capabilities
+
+### Ground station control
+We plan on using a ground station to process the feed coming from the analog camera of the drone
+
+We will use a digital receiver to stream the data to ROS and execute VSLAM/VIO calculations 
+
+
+
+
 
