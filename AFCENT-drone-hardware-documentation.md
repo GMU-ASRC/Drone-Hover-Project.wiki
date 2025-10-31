@@ -9,9 +9,9 @@ The flight controller used on the AFCENT drone is known as the Cube Pilot Orange
 ## Documentation
 The documentation for this device can be found [here](https://ardupilot.org/copter/docs/common-thecubeorange-overview.html). 
 
-## Ground station software
+## Ground crontrol software
 
-<img width="350" height="600" alt="image" src="https://github.com/user-attachments/assets/932a7c23-df50-401f-9f76-a1ef101c513e" />
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/932a7c23-df50-401f-9f76-a1ef101c513e" />
 
 
 This FC utilizes Mavlink protocol to communicate to external devices and can be interfaced with supporting GCS (Mission planner GCS). 
