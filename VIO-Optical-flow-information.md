@@ -232,7 +232,7 @@ The Robot Operating System (ROS) is a software framework used to connect and coo
 
 Each node handles a specific task — for example, one node might read data from a LiDAR sensor, another might control the motors through PWM signals, and another might handle camera input. These nodes communicate with each other through a network of messages, allowing the robot’s sensors, controllers, and decision-making systems to work together smoothly.
 
-For instance, if a LiDAR sensor detects an obstacle, its node can send that information to the control node. The control node can then react by stopping or adjusting the motor output through the ESC. This structure makes it easier to design, test, and modify complex robotic systems without rewriting everything from scratch.
+For instance, if a LiDAR sensor detects an obstacle, its node can send that information to the control node (publish a topic). The control node can then react by stopping or adjusting the motor output through the ESC by reading the data from the LiDAR node (subscribe to the topic). This structure makes it easier to design, test, and modify complex robotic systems without rewriting everything from scratch.
 
 <img width="284" height="178" alt="Untitled" src="https://github.com/user-attachments/assets/3a4dbfa8-21f4-43bf-b434-d282c77e9d72" />
 
