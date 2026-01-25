@@ -6,7 +6,7 @@ Heres a [link to documentation](https://ubuntu.com/tutorials/how-to-run-ubuntu-d
 For a quick preview of what ROS is in one of my documentations, please visit the [[VIO Optical flow information]] documentation!
 The rest of the comprehensive documentation in terms of installation, package setup, etc, [please visit this link!](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
 
->If wanting to contribute to this project, please at least complete the Beginner CLI libraries tutorials of the ROS2 documentation, it would be very helpful :) 
+>If wanting to contribute to this project, please at least complete the Beginner CLI libraries tutorials of the ROS2 documentation (for python only), it would be very helpful :) 
 
 
 ## Gazebo Installation
@@ -28,3 +28,10 @@ gz sim world_file.sdf
 ```
 This allows us to view the sim at all times except for when the power is out or someone else is using the computer, however I still need permission to allow this I will provide more info.
 
+## OpenCV documentation
+1. [Overview](https://docs.opencv.org/4.x/d9/df8/tutorial_root.html)
+2. [Installation](https://docs.opencv.org/4.x/df/d65/tutorial_table_of_content_introduction.html)
+3. [Tutorials](https://docs.opencv.org/4.13.0/)
+ 
+
+## ORBslam documentation (Later slam implementation)
