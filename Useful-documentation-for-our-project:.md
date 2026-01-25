@@ -21,12 +21,6 @@ The rest of the basic tutorials such as building sensors and other GUI inquiries
 ## ROS with Gazebo
 A basic tutorial for linking ROS nodes and Gazebo sims can be found [here](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Gazebo/Gazebo.html)
 
-### SSHing into the Lab computer for access to Gazebo sim as it has a dedicated GPU (TBD)
-```bash
-ssh -X username@labcomputer-IP
-gz sim world_file.sdf
-```
-This allows us to view the sim at all times except for when the power is out or someone else is using the computer, however I still need permission to allow this I will provide more info.
 
 ## OpenCV documentation
 1. [Overview](https://docs.opencv.org/4.x/d9/df8/tutorial_root.html)
