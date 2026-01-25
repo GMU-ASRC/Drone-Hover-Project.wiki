@@ -2,28 +2,29 @@
 ## Linux Virtual Machine **HIGHLY RECCOMENDED** for all development
 Heres a [link to documentation](https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox#2-create-a-new-virtual-machine) on how to setup a virtual machine so you can install all software packages needed for the project.
 ## ROS
+
 For a quick preview of what ROS is in one of my documentations, please visit the [[VIO Optical flow information]] documentation!
 The rest of the comprehensive documentation in terms of installation, package setup, etc, [please visit this link!](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
 
+>If wanting to contribute to this project, please at least complete the Beginner CLI libraries tutorials of the ROS2 documentation, it would be very helpful :) 
+
+
+## Gazebo Installation
+The documentation to run and install Gazebo is [here](https://gazebosim.org/docs/latest/getstarted/)
+
+The documentation to navigate the UI can be found [here](https://gazebosim.org/docs/latest/gui/)
+
+The documentation to build a model can be found [here](https://gazebosim.org/docs/latest/building_robot/)
+
+The rest of the basic tutorials such as building sensors and other GUI inquiries can be found [here](https://gazebosim.org/docs/citadel/tutorials/)
 
 ## ROS with Gazebo
-### Here are the commands used to install Gazebo on ROS:
-Updating system and sourcing ROS:
+A basic tutorial for linking ROS nodes and Gazebo sims can be found [here](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Gazebo/Gazebo.html)
+
+### SSHing into the Lab computer for access to Gazebo sim as it has a dedicated GPU (TBD)
 ```bash
-sudo apt update 
-# If not done so, source your repository:
-echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
-source ~/.bashrc
+ssh -X username@labcomputer-IP
+gz sim world_file.sdf
 ```
-Installing and running Gazebo package for ROS:
-```bash
-sudo apt install ros-humble-ros-gz
-ros2 launch ros_gz_sim gz_sim.launch.py gz_args:=empty.sdf 
-```
-
-### Setting up VNC viewer onto Jetson/local device on Linux:
-We are primarily going to use the computer in the lab to do our simulations because it has a deticated graphics card for rendering our complex movements, however, rendering on a laptop using your CPU is possible with lower speeds and refresh rates.
-
-### Setting up on local machine with software rendering
-
+This allows us to view the sim at all times except for when the power is out or someone else is using the computer, however I still need permission to allow this I will provide more info.
 
