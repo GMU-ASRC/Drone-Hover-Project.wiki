@@ -261,7 +261,7 @@ These roles are supposed to encourage students new to this lab to discover their
 The ROS integrator/developer is defined as the role that looks at documentation of different ROS nodes and topics and understands the message, service and action types of the information being published or subscribed (transmitted and recieved) of a specific function pertaining to the drone. 
 
 Required knowledge:
-There is required knowledge for this role and it consists of understanding topics (pun intended) of ROS nodes, topics and messages, as well as services, goals and actions. This information can be found in [This documentation](
+There is required knowledge for this role and it consists of understanding topics (pun intended) of ROS nodes, topics and messages, as well as services, goals and actions. This information can be found in This documentation
 
 Examples of these could be the following:
 - Understanding the velocity outputs of optical flow calculations and ensuring that they contain MAVROS message types so the flight controller of the SITL is able to react accordingly
