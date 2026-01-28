@@ -260,10 +260,15 @@ These roles are supposed to encourage students new to this lab to discover their
 ### Ros Integrator
 The ROS integrator/developer is defined as the role that looks at documentation of different ROS nodes and topics and understands the message, service and action types of the information being published or subscribed (transmitted and recieved) of a specific function pertaining to the drone. 
 
-Required knowledge:
-There is required knowledge for this role and it consists of understanding topics (pun intended) of ROS nodes, topics and messages, as well as services, goals and actions. This information can be found in This documentation
+### Required knowledge:
+There is required knowledge for this role and it consists of understanding topics (pun intended) of ROS nodes, topics and messages, as well as services, goals and actions. This information can be found in [this documentation](https://github.com/GMU-ASRC/Drone-Hover-Project/wiki/Useful-documentation-for-our-project:)
 
-Examples of these could be the following:
+Please read everything in the "Installation" and "Concepts" pages, and up to intermediate in the "Tutorials" section in the ROS documentation. In terms of the language used, use whatever you are most proficient in whether it's python or C++, you won't really need to know C++ yet in this project because we aren't dealing with anything low level, however, python knowledge is **strongly encouraged**. 
+
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/cf943e63-bcef-4503-8092-f79639b48d2c" />
+
+
+### Examples of work associated with this role
 - Understanding the velocity outputs of optical flow calculations and ensuring that they contain MAVROS message types so the flight controller of the SITL is able to react accordingly
 - Getting high level outputs of ROS topics and viewing their messages in real time within the simulation
 - Building packages (networks of nodes) such that the premade nodes and packages we use work within the simulation and are readable for the simulation team. This could be connecting optical flow nodes to flight controller nodes as well as setting up diagnostic systems to monitor the drone flight against the MAVProxy information provided by the SITL
@@ -271,15 +276,20 @@ Examples of these could be the following:
 This role won't explicitly contain any node development itself, as in scripts that carry out operations to the drone hardware, it is more of a role that understands the output of said nodes and ensuring correct communication between them such that everything works coherently.
 
 ### SITL/Gazebo Integrator
+
+### Required knowledge for this role:
+- Drone hardware basics. This is the hardware makeup of a typical drone such as the flight controller, ESC, supporting sensors, inertial measurement unit, motors, etc and all of their functionalities. There is a somewhat comprehensive documentation I wrote on this topic which can be seen [here](https://github.com/GMU-ASRC/Drone-Hover-Project/wiki/Drone-Components). I will add more about the camera and optical flow sensors in that documentation shortly.  
+- MAVLink protocol. This is the communication protocol the flight controller uses to decode all information given to it, knowing the bit streams and formats of the information going to the flight controller will give a more comprehensive understanding of the internal transactions. There are also commands associated with this protocol that are required to operate the drone in the Gazebo simulation that is also covered in the documentation. Documentation for this can be found in the documentation section of the wiki. 
+- Gazebo UI comprehension is also needed as it is the main interface where we will be viewing the behaviors. Understanding where certain information about the model/world is and how to change it is needed to interface with the actual model itself, not necessarily the drone. 
+- Interfacing hardware models in ardupilot. Similar to the ROS role, hardware can be simulated as different models within software. In ROS's case, it is done through a means of nodes and messages, in Ardupilot's case, it is through a means of simulating different physical BUS interfaces and parameter setting. The documentation for this can also be found in the documentation folder.
+
 The SITL integrator role handles all of the operations given to the drone itself within the firmware and communication protocol "MAVLink" being fed to the flight controller. 
 
 This role will examine drone behaviors based off the following:
 - Camera inputs
 - movement inputs
 - other sensor inputs
-These behaviors usually consist of linear and rotational movement
-
-Software required for this role 
+These behaviors usually consist of linear and rotational movement of the drone. As an integrator for the simulation, your job is to understand the communication language of the drone's flight controller and understand how to  
 
 ### Hardware integrator
 
