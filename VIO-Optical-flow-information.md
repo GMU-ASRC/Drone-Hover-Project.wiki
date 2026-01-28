@@ -249,14 +249,39 @@ Components like the IMU and LiDAR are instead written in a configuration file wi
 ## Introduction
 Our plan for the AFCENT line of research is to use VIO and CV to stabilize the drone mid air, then have it move around the room.
 
+## Roles
+There will be Roles assigned to each member(s) of the group given they want to help in a particular manner. I want to make something clear, the members of this team are **NOT EXPERIENCED DEVELOPERS**. It is ok to not know something, we are not professionals, we are undergrad researchers. There is guidance associated with each role and it is in the best interest for each member to learn the most they can such that they can work to the best of their abilities with other team members in support of this project. 
 
-## First steps:
-We plan on using the Orbs to carry out the behaviors and we have to modify the infrastructure they work on to navigate without GPS capabilities
+Knowledge required for the roles:
+This is a research group and I will not treat it like we're contracted to design a complicated system, *we are undergrads after all*, however I would like for the researcher taking up these roles to have some knowledge (whether its background or obtained by reading the documentation) so that we can design the system with as least ambiguity as possible. This git repository contains all the documentation required for each role and anyone with little technical experience could learn with lots of guidance (I reccomend GPT and Claude :))
 
-### Ground station control
-We plan on using a ground station to process the feed coming from the analog camera of the drone
+These roles are supposed to encourage students new to this lab to discover their technical interests for their future careers, this could be hardware, software or both, and later if you stay long enough we will get more advanced with some of the stuff we implement. It is ok that you switch between roles if it doesn't fit you, it is encouraged because you can share your knowledge and make team mates more coherent on what other systems are at play and get a better idea of the "big picture."
 
-We will use a digital receiver to stream the data to ROS and execute VSLAM/VIO calculations 
+### Ros Integrator
+The ROS integrator/developer is defined as the role that looks at documentation of different ROS nodes and topics and understands the message, service and action types of the information being published or subscribed (transmitted and recieved) of a specific function pertaining to the drone. 
+
+Required knowledge:
+There is required knowledge for this role and it consists of understanding topics (pun intended) of ROS nodes, topics and messages, as well as services, goals and actions. This information can be found in [This documentation](
+
+Examples of these could be the following:
+- Understanding the velocity outputs of optical flow calculations and ensuring that they contain MAVROS message types so the flight controller of the SITL is able to react accordingly
+- Getting high level outputs of ROS topics and viewing their messages in real time within the simulation
+- Building packages (networks of nodes) such that the premade nodes and packages we use work within the simulation and are readable for the simulation team. This could be connecting optical flow nodes to flight controller nodes as well as setting up diagnostic systems to monitor the drone flight against the MAVProxy information provided by the SITL
+
+This role won't explicitly contain any node development itself, as in scripts that carry out operations to the drone hardware, it is more of a role that understands the output of said nodes and ensuring correct communication between them such that everything works coherently.
+
+### SITL/Gazebo Integrator
+The SITL integrator role handles all of the operations given to the drone itself within the firmware and communication protocol "MAVLink" being fed to the flight controller. 
+
+This role will examine drone behaviors based off the following:
+- Camera inputs
+- movement inputs
+- other sensor inputs
+These behaviors usually consist of linear and rotational movement
+
+Software required for this role 
+
+### Hardware integrator
 
 
 
