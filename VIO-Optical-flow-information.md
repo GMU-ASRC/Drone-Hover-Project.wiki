@@ -289,11 +289,40 @@ This role will examine drone behaviors based off the following:
 - Camera inputs
 - movement inputs
 - other sensor inputs
-These behaviors usually consist of linear and rotational movement of the drone. As an integrator for the simulation, your job is to understand the communication language of the drone's flight controller and understand how to  
+These behaviors usually consist of linear and rotational movement of the drone that combine into trajectories. As an integrator for the simulation, your job is to understand the communication language of the drone's flight controller and it's supporting commands to interface simulated sensors and components to get a good idea of how the drone will react to certain inputs such as sensors, human input and disturbances.
+
+An example of this is if the optical flow sensor outputs a message to MAVProxy that it's correcting in a certain direction with a velocity, but the drone is still drifting, it is the SITL integrator's job to tune the parameters of the flight controller in the simulator such that the drone is corrected the right amount and it's moving properly.  
 
 ### Hardware integrator
+This role might be the most complicated of all of them, requiring an understanding of the sensors and hardware components of a drone and where they can all go wrong. The hardware integrator has to understand the tradeoffs of using sensors with different communication types, how they interface physically with the flight controller, their performance metrics: to what extent they affect the drone's behaviors, not just what's on the datasheet or what's presented in simulation, and the worst of all, working around the pitfalls of a sensor/component by tuning the drone manually and going through numerous, numerous trials to no avail. 
 
+### Requirements for Hardware integrator
+Hardware integrator needs to read all datasheets presented to them for all components they use on the drone. This is their functionality, the physical connections they use, the protocol that they use and how it interacts/is supposed to interact with the supporting components. The hardware integrator needs to have a robust diagnostic system that can be used when a component doesn't work like it's supposed to or they are unsure of how it does work. **DO NOT GUESS HOW A COMPONENT INTERACTS WITH OTHERS**. This wastes so much time (from experience) and knowing how to fix something earlier will cause you to regret what you are currently doing. One final thing to understand is the internal behavior of a drone's flight controller, ie, how it corrects itself given a set of information from it's various sensors via something like MAVLink or I2C.
 
+If needed, I can make documentation or refer documentation to the basic communication protocols used in a system like a drone. 
+
+Pertaining to this project, the hardware integrator will need to integrate test the optical flow sensor, the MIPI CSI-2 Pi camera, telemetry/SiK radios as well as knowing how to interface them with software, specifically QGC or ROS. Like the Ardupilot integrator, the hardware integrator will also need to know the basics of Mavlink protocol and Ardupilot firmware so they know if they are getting correct outputs from sensor/radio inputs. They will also have to know how to work QGroundControl and MAVproxy, specifically reading and tuning flight parameters for the actual drone (not the simulator) so it can fly stable. Some final jobs the hardware integrator might encounter is assembling and dissembling the drone and making sure things like propellers are on correct and wires from the ESC are connected correctly, etc. 
+
+Some examples of hardware interfacing:
+- Connecting serial devices to PuTTY to ensure correct values from predefined environments
+- Ensuring camera is outputting the correct formats and frame rates
+- testing the range of the optical flow sensor and read values from an isolated, idealized environment to understand the input and output relations
+- Flying and tuning the drone's flight controller/EKF(Extended Kalman Filter)
+
+## Phase 1:
+This will be the first phase of the research, consisting of mostly setup and heavy research in the sensors for the behaviors and the models to simulate them. 
+
+### ROS team
+The ROS team will be researching the message types of the optical flow outputs and inputs of the MAVlink commands to the flight controller as well as conventional data rates, time stamping and the literal outputs themselves. This could consist of topics camera nodes publish to, their message type and what types of nodes can subscribe to said topics. (camera node -> optical flow/VIO node) as well as making a simulated environment that Gazebo sim team can use for references in what typical optical flow can look like given basic movement.
+Summary:
+1. Learn ROS message types pertaining to our project (speed, position, camera frames) and how to publish and subscribe to topics via the documentation and other tutorials
+2. Learn interactions/timings between standard message types and their conversions to Mavlink commands as well as their effect on SITL components virtually
+3. Make a simulation for the sim team starting from the camera to a velocity map output of how optical flow is supposed to look based off movement, this is in conjunction with the sim team. Make a model that can move around with a camera that reacts to it's environment and outputs velocity information based off physical movement in the simulator. 
+
+### SITL/sim team 
+
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/362984ca-ceec-48ee-b8f3-c5321784ff02" />
+  
 
 
 
