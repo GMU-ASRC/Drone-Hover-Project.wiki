@@ -313,16 +313,22 @@ Some examples of hardware interfacing:
 This will be the first phase of the research, consisting of mostly setup and heavy research in the sensors for the behaviors and the models to simulate them. 
 
 ### ROS team
-The ROS team will be researching the message types of the optical flow outputs and inputs of the MAVlink commands to the flight controller as well as conventional data rates, time stamping and the literal outputs themselves. This could consist of topics camera nodes publish to, their message type and what types of nodes can subscribe to said topics. (camera node -> optical flow/VIO node) as well as making a simulated environment that Gazebo sim team can use for references in what typical optical flow can look like given basic movement.
+The ROS team will be researching the message types of the optical flow outputs and inputs of the MAVlink commands to the flight controller. This includes conventional data rates, time stamping and the literal outputs themselves. This could consist of topics camera nodes publish to, their message type and types of nodes can subscribe to said topics. (camera node -> optical flow/VIO node) as well as making a simulated environment that Gazebo sim team can use for references in what typical optical flow can look like given basic movement.
+
 Summary:
 1. Learn ROS message types pertaining to our project (speed, position, camera frames) and how to publish and subscribe to topics via the documentation and other tutorials
 2. Learn interactions/timings between standard message types and their conversions to Mavlink commands as well as their effect on SITL components virtually
-3. Make a simulation for the sim team starting from the camera to a velocity map output of how optical flow is supposed to look based off movement, this is in conjunction with the sim team. Make a model that can move around with a camera that reacts to it's environment and outputs velocity information based off physical movement in the simulator. 
-
-### SITL/sim team 
+3. Make a simulation for the sim team starting from the camera to a velocity map output of how optical flow is supposed to look based off movement, this is in conjunction with the sim team. Make a model that can move around the space with a camera that reacts to it's environment and outputs velocity information based off physical movement in the simulator. 
+ 
 
 <img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/362984ca-ceec-48ee-b8f3-c5321784ff02" />
   
+### SITL/sim team
+The SITL team will be simulating drone behaviors and monitoring the MAVLink messages in the flight controller. The first goal will be to set up the simulation and get basic MAVLink commands working, with drone movement as a response. This will be all in Gazebo, a robotics simulation environment that allows engineers to test sensors on robots through ROS and Ardupilot SITLs, we will be using both. 
 
+Phase 1 will consist of the following:
+1. Setting up both SITL and Gazebo environments on a linux machine with a graphics card (most likely the one in the lab)
+2. Understanding how to read MAVproxy commands from the terminal and writing MAVLink commands to the SITL such as "ARM", "GUIDED" and "LOITER"
+3. Adding simulated components such as optical flow sensors, cameras, etc and reading the MAVproxy 
 
 
