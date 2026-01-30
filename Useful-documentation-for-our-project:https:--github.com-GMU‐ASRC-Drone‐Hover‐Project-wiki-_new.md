@@ -18,8 +18,14 @@ The documentation to build a model can be found [here](https://gazebosim.org/doc
 
 The rest of the basic tutorials such as building sensors and other GUI inquiries can be found [here](https://gazebosim.org/docs/citadel/tutorials/)
 
+## MAVLink documentation
+This documentation can be found [here](https://ardupilot.org/dev/docs/mavlink-requesting-data.html) 
+ 
 ## Gazebo Ardupilot SITL
 Here is comprehensive documentation on how to install Gazebo and create an [Adrupilot SITL (drone simulation) ](https://ardupilot.org/dev/docs/sitl-with-gazebo.html)
+
+## Ardupilot peripheral simulation
+The documentation to model certain sensors within the SITL can be found [here](https://ardupilot.org/dev/docs/adding_simulated_devices.html)
 
 ## ROS with Gazebo
 A basic tutorial for linking ROS nodes and Gazebo sims can be found [here](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Gazebo/Gazebo.html)
