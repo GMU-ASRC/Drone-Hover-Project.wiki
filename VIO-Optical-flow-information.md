@@ -324,11 +324,11 @@ Summary:
 <img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/362984ca-ceec-48ee-b8f3-c5321784ff02" />
   
 ### SITL/sim team
-The SITL team will be simulating drone behaviors and monitoring the MAVLink messages in the flight controller. The first goal will be to set up the simulation and get basic MAVLink commands working, with drone movement as a response. This will be all in Gazebo, a robotics simulation environment that allows engineers to test sensors on robots through ROS and Ardupilot SITLs, we will be using both. 
+The SITL team will be simulating drone behaviors and monitoring the MAVLink messages in the flight controller. The first goal will be to set up the simulation and get basic MAVLink commands working, with drone movement as a response. This will be all in Gazebo, a robotics simulation environment that allows engineers to test sensors on robots through ROS and Ardupilot SITLs, we will be using both. For now, your goal is to examine the messages that come from simple MAVLink commands, sensors and filters all interacting in the flight controller. Understanding MAVLink commands and proxy messages is integral to getting diagnostics and understanding the intermediary processes between the sensor inputs and movements in the drone, ie, the EKF.w
 
 Phase 1 will consist of the following:
 1. Setting up both SITL and Gazebo environments on a linux machine with a graphics card (most likely the one in the lab)
 2. Understanding how to read MAVproxy commands from the terminal and writing MAVLink commands to the SITL such as "ARM", "GUIDED" and "LOITER"
-3. Adding simulated components such as optical flow sensors, cameras, etc and reading the MAVproxy 
+3. Adding simulated components such as optical flow sensors, cameras, filters, etc and reading the MAVproxy messages from each one.
 
 
